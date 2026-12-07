@@ -1,0 +1,6 @@
+- id: agentguard
+  name: AgentGuard staged review
+  entry: agentguard --staged
+  language: python
+  pass_filenames: false
+  always_run: true

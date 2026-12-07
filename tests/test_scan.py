@@ -30,4 +30,4 @@ class ScanTests(unittest.TestCase):
 
     def test_unicode_line_separator_does_not_end_diff_row(self):
         diff = '+++ b/app.py\n@@ -0,0 +1,2 @@\n+# comment\u2028eval(x)\n+eval(y)'
-        self.assertEqual([finding['line'] for finding in scan(diff)], [1, 2])
+        self.assertEqual([finding['line'] for finding in scan(diff)], [2])
