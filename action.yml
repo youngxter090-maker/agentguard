@@ -1,0 +1,25 @@
+name: AgentGuard diff review
+description: Scan a saved unified diff using the action's own scanner
+inputs:
+  diff-file:
+    description: UTF-8 unified diff path
+    required: true
+  config:
+    description: Optional trusted TOML policy path
+    required: false
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        PROJECT: ${{ github.action_path }}
+        PATCH: ${{ inputs.diff-file }}
+        POLICY: ${{ inputs.config }}
+      run: |
+        envdir=$(mktemp -d)
+        trap 'rm -rf -- "$envdir"' EXIT
+        python -m venv "$envdir"
+        "$envdir/bin/python" -m pip install --quiet "$PROJECT"
+        args=(--diff-file "$PATCH")
+        if [[ -n "$POLICY" ]]; then args+=(--config "$POLICY"); fi
+        "$envdir/bin/agentguard" "${args[@]}"
